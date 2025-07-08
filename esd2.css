@@ -1,0 +1,481 @@
+:root {
+    --primary-color: #6f42c1;
+    --secondary-color: #e83e8c;
+    --danger-color: #dc3545;
+    --success-color: #198754;
+    --warning-color: #ffc107;
+    --info-color: #0dcaf0;
+    --light-color: #f8f9fa;
+    --dark-color: #083058;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: var(--light-color);
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(159, 5, 5, 0.3);
+    z-index: 1;
+}
+
+.hero-section .container {
+    position: sticky;
+    z-index: 2;
+}
+
+.hero-icon {
+    
+   background-image: url(/image/logo.png) ;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+    margin-top: 80px;
+    border-radius: 50%;
+    
+}
+
+/* Status Indicators */
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #6c757d;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+}
+
+.status-dot.active {
+    background-color: var(--success-color);
+    box-shadow: 0 0 10px rgba(25, 135, 84, 0.5);
+}
+
+.status-dot.warning {
+    background-color: var(--warning-color);
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.5);
+}
+
+.status-dot.danger {
+    background-color: var(--danger-color);
+    box-shadow: 0 0 10px rgba(220, 53, 69, 0.5);
+    animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+    0% { box-shadow: 0 0 10px rgba(220, 53, 69, 0.5); }
+    50% { box-shadow: 0 0 20px rgba(220, 53, 69, 0.8); }
+    100% { box-shadow: 0 0 10px rgba(220, 53, 69, 0.5); }
+}
+
+/* Emergency Buttons */
+.emergency-btn {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
+}
+
+.emergency-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(220, 53, 69, 0.5);
+}
+
+.emergency-btn.active {
+    animation: emergency-pulse 1s infinite;
+}
+
+@keyframes emergency-pulse {
+    0% { background-color: var(--danger-color); }
+    50% { background-color: #ff4757; }
+    100% { background-color: var(--danger-color); }
+}
+
+/* Feature Cards */
+.feature-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s ease;
+    border: 1px solid #e9ecef;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.feature-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    color: white;
+    font-size: 1.5rem;
+}
+
+/* Emergency Panel */
+.emergency-panel, .location-panel {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    height: 100%;
+}
+
+.location-info {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.location-info.high-accuracy {
+    border-left-color: var(--success-color);
+    background: #f0fff4;
+}
+
+.location-info.emergency {
+    border-left-color: var(--danger-color);
+    background: #fff5f5;
+    animation: location-alert 2s infinite;
+}
+
+@keyframes location-alert {
+    0% { background: #fff5f5; }
+    50% { background: #ffe6e6; }
+    100% { background: #fff5f5; }
+}
+
+/* Photo Evidence Gallery */
+.photo-evidence-item {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #dee2e6;
+    transition: border-color 0.3s ease;
+}
+
+.photo-evidence-item:hover {
+    border-color: var(--primary-color);
+}
+
+.photo-evidence-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.photo-timestamp {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+}
+
+/* Stations Container */
+.stations-container {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.station-item {
+    background: white;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    transition: all 0.3s ease;
+}
+
+.station-item:hover {
+    background: #f8f9fa;
+    border-color: var(--primary-color);
+}
+
+.station-item.nearest {
+    border-color: var(--success-color);
+    background: #f0fff4;
+}
+
+/* Chat Interface */
+.chat-container {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    background: var(--primary-color);
+    color: white;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.status-indicator {
+    background: var(--success-color);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    background: #f8f9fa;
+}
+
+.message {
+    margin-bottom: 1rem;
+    display: flex;
+}
+
+.bot-message {
+    justify-content: flex-start;
+}
+
+.user-message {
+    justify-content: flex-end;
+}
+
+.message-content {
+    max-width: 70%;
+    padding: 1rem;
+    border-radius: 18px;
+    position: relative;
+}
+
+.bot-message .message-content {
+    background: white;
+    border: 1px solid #dee2e6;
+    border-bottom-left-radius: 5px;
+}
+
+.user-message .message-content {
+    background: var(--primary-color);
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+.chat-input-container {
+    padding: 1rem;
+    background: white;
+    border-top: 1px solid #dee2e6;
+}
+
+/* Admin Dashboard */
+.admin-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.stats-card {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-2px);
+}
+
+.stats-card.danger {
+    background: linear-gradient(135deg, var(--danger-color), #ff6b7a);
+}
+
+.stats-card.warning {
+    background: linear-gradient(135deg, var(--warning-color), #ffd93d);
+}
+
+.stats-card.success {
+    background: linear-gradient(135deg, var(--success-color), #2ed573);
+}
+
+.stats-number {
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+}
+
+/* Emergency Alert Styles */
+.alert-priority-high {
+    background: linear-gradient(45deg, #ff4757, #ff6b7a);
+    color: white;
+    border: none;
+}
+
+.alert-priority-medium {
+    background: linear-gradient(45deg, var(--warning-color), #ffd93d);
+    color: #333;
+    border: none;
+}
+
+.alert-priority-low {
+    background: linear-gradient(45deg, var(--info-color), #74b9ff);
+    color: white;
+    border: none;
+}
+
+/* Location Accuracy Indicators */
+.accuracy-excellent {
+    color: var(--success-color);
+    font-weight: bold;
+}
+
+.accuracy-good {
+    color: var(--info-color);
+    font-weight: bold;
+}
+
+.accuracy-poor {
+    color: var(--warning-color);
+    font-weight: bold;
+}
+
+/* Loading States */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-icon {
+        font-size: 8rem;
+    }
+    
+    .feature-card {
+        margin-bottom: 2rem;
+    }
+    
+    .chat-container {
+        height: 400px;
+    }
+    
+    .message-content {
+        max-width: 85%;
+    }
+    
+    .emergency-panel, .location-panel {
+        margin-bottom: 2rem;
+    }
+}
+
+/* Animation Classes */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-in-right {
+    animation: slideInRight 0.5s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Emergency Mode Styles */
+.emergency-mode {
+    background: linear-gradient(45deg, #ff4757, #ff6b7a) !important;
+    color: white !important;
+    animation: emergency-glow 2s infinite;
+}
+
+@keyframes emergency-glow {
+    0% { box-shadow: 0 0 20px rgba(255, 71, 87, 0.5); }
+    50% { box-shadow: 0 0 40px rgba(255, 71, 87, 0.8); }
+    100% { box-shadow: 0 0 20px rgba(255, 71, 87, 0.5); }
+}

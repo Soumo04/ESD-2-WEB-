@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MA'AT - Advanced Women Safety Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/esd2.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tween.js/18.6.4/tween.umd.js"></script>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><i class="fas fa-shield-alt me-2"></i>MA'AT</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#emergency">Emergency</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#ai-chat">AI Assistant</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="loginDropdown" role="button"
+                            data-bs-toggle="dropdown">
+                            <i class="fas fa-user me-1"></i>Login
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="showLogin('user')">Public User</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="showLogin('admin')">Admin</a></li>     
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Emergency Alert Banner (Hidden by default) -->
+    <div id="emergency-banner" class="alert alert-danger text-center d-none" style="margin:0; border-radius:0;">
+        <h5><i class="fas fa-exclamation-triangle me-2"></i>EMERGENCY MODE ACTIVE</h5>
+        <p class="mb-0">Continuous monitoring and location tracking enabled</p>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="loginModalTitle">Login</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <a href="#" onclick="showRegister()">Don't have an account? Register</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="hero-section">
+            <div class="container">
+                <div class="row align-items-center min-vh-100">
+                    <div class="col-lg-6">
+                        <h1 class="display-4 fw-bold text-white mb-4">Advanced Safety Protection</h1>
+                        <p class="lead text-white mb-4">AI-powered women safety platform with real-time tracking,
+                            automatic emergency detection, and instant police response</p>
+                        <div class="d-flex gap-3 flex-wrap">
+                            <button class="btn btn-danger btn-lg emergency-btn" onclick="triggerEmergency()">
+                                <i class="fas fa-exclamation-triangle me-2"></i>EMERGENCY SOS
+                            </button>
+                            <button class="btn btn-warning btn-lg" onclick="toggleTracking()">
+                                <i class="fas fa-crosshairs me-2"></i><span id="tracking-btn-text">Start Tracking</span>
+                            </button>
+                            <button class="btn btn-outline-light btn-lg" onclick="scrollToSection('features')">Learn
+                                More</button>
+                        </div>
+
+                        <!-- Status Indicators -->
+                        <div class="mt-4">
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="status-dot" id="location-status"></div>
+                                <span class="text-white ms-2">Location Tracking: <span
+                                        id="location-status-text">Disabled</span></span>
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="status-dot" id="camera-status"></div>
+                                <span class="text-white ms-2">Camera Monitoring: <span
+                                        id="camera-status-text">Disabled</span></span>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <div class="status-dot" id="emergency-status"></div>
+                                <span class="text-white ms-2">Emergency System: <span
+                                        id="emergency-status-text">Ready</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="hero-image">
+                            <i class="fas fa-shield-alt hero-icon"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-5">Advanced Safety Features</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="feature-card h-100">
+                            <div class="feature-icon"><i class="fas fa-satellite"></i></div>
+                            <h4>High-Precision Tracking</h4>
+                            <p>Advanced GPS with cellular and WiFi triangulation for accurate location tracking with 1-5
+                                meter precision</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card h-100">
+                            <div class="feature-icon"><i class="fas fa-camera"></i></div>
+                            <h4>Automatic Photo Capture</h4>
+                            <p>AI-powered stranger detection with automatic front-camera photo capture and cloud storage
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card h-100">
+                            <div class="feature-icon"><i class="fas fa-phone-volume"></i></div>
+                            <h4>Instant Emergency Call</h4>
+                            <p>Automatic emergency calling to police number 8777576366 with location data transmission
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card h-100">
+                            <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                            <h4>AI Threat Detection</h4>
+                            <p>Machine learning algorithms detect potential threats and automatically trigger safety
+                                protocols</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card h-100">
+                            <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                            <h4>Background Monitoring</h4>
+                            <p>Continuous location and safety monitoring even when app is closed or phone is locked</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card h-100">
+                            <div class="feature-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                            <h4>Evidence Storage</h4>
+                            <p>Automatic cloud backup of photos, audio recordings, and location data for legal evidence
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency Section -->
+        <section id="emergency" class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center mb-5">Advanced Emergency Response</h2>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="emergency-panel">
+                            <h4 class="mb-4">Emergency Actions</h4>
+                            <div class="d-grid gap-3">
+                                <button class="btn btn-danger btn-lg" onclick="callPolice()">
+                                    <i class="fas fa-phone me-2"></i>Call Police 100
+                                </button>
+                                <button class="btn btn-warning btn-lg" onclick="activateStrangerDetection()">
+                                    <i class="fas fa-user-secret me-2"></i><span id="stranger-btn-text">Activate
+                                        Stranger Detection</span>
+                                </button>
+                                <button class="btn btn-info btn-lg" onclick="shareLocation()">
+                                    <i class="fas fa-map-pin me-2"></i>Share My Location
+                                </button>
+                                <button class="btn btn-success btn-lg" onclick="findNearbyStations()">
+                                    <i class="fas fa-search me-2"></i>Find Nearby Police
+                                </button>
+                                <button class="btn btn-secondary btn-lg" onclick="sendSilentAlert()">
+                                    <i class="fas fa-volume-mute me-2"></i>Silent Emergency Alert
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="location-panel">
+                            <h4 class="mb-4">Real-Time Location</h4>
+                            <div id="location-display" class="location-info">
+                                <p><i class="fas fa-spinner fa-spin me-2"></i>Getting high-precision location...</p>
+                            </div>
+
+                            <!-- Hidden Camera Preview -->
+                            <video id="hidden-camera" style="display: none;" autoplay></video>
+                            <canvas id="photo-canvas" style="display: none;"></canvas>
+
+                            <!-- Photo Evidence Display -->
+                            <div id="photo-evidence" class="mt-4 d-none">
+                                <h5>Captured Evidence</h5>
+                                <div id="photo-gallery" class="row g-2"></div>
+                            </div>
+
+                            <div id="nearby-stations" class="mt-4">
+                                <h5>Nearby Police Stations</h5>
+                                <div id="stations-list" class="stations-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3D Globe Section -->
+        <section id="globe-section" class="py-5 bg-dark">
+            <div class="container">
+                <h2 class="text-center text-white mb-5">Your Location on the Globe</h2>
+                <div id="globe-container" style="width: 100%; height: 500px;"></div>
+            </div>
+        </section>
+
+        <!-- AI Chat Section -->
+        <section id="ai-chat" class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-5">AI Safety Assistant</h2>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="chat-container">
+                            <div class="chat-header">
+                                <h5><i class="fas fa-robot me-2"></i>AI Safety Consultant</h5>
+                                <span class="status-indicator online">Online</span>
+                            </div>
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="message bot-message">
+                                    <div class="message-content">
+                                        <p>Hello! I'm your advanced AI safety assistant with threat detection
+                                            capabilities. I can help you with:</p>
+                                        <ul>
+                                            <li>Real-time threat assessment</li>
+                                            <li>Emergency protocol guidance</li>
+                                            <li>Legal rights and procedures</li>
+                                            <li>Safety tips for various situations</li>
+                                            <li>Evidence collection assistance</li>
+                                        </ul>
+                                        <p>How can I protect you today?</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-input-container">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="chatInput"
+                                        placeholder="Type your message...">
+                                    <button class="btn btn-primary" onclick="sendMessage()">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard (Hidden by default) -->
+        <section id="admin-dashboard" class="py-5 d-none">
+            <div class="container">
+                <h2 class="mb-4">Police Command Center</h2>
+                <div class="row">
+                    <div class="col-lg-3">
+                        <div class="list-group">
+                            <a href="#" class="list-group-item list-group-item-action active"
+                                onclick="showAdminSection('emergency-alerts')">
+                                <i class="fas fa-exclamation-triangle me-2"></i>Emergency Alerts
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action"
+                                onclick="showAdminSection('live-tracking')">
+                                <i class="fas fa-map-marked-alt me-2"></i>Live Tracking
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action"
+                                onclick="showAdminSection('evidence')">
+                                <i class="fas fa-camera me-2"></i>Evidence Files
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action"
+                                onclick="showAdminSection('users')">
+                                <i class="fas fa-users me-2"></i>Manage Users
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action"
+                                onclick="showAdminSection('reports')">
+                                <i class="fas fa-chart-bar me-2"></i>Reports
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-9">
+                        <div id="admin-content"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>SafeGuard Plus</h5>
+                    <p>Advanced AI-powered women safety protection</p>
+                </div>
+                <div class="col-md-6">
+                    <h6>Emergency Numbers</h6>
+                    <p>Police: 8777576366 | Women Helpline: 1091 | Emergency: 112</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/esd2.js"></script>
+    <script src="/voice-detection.js"></script>
+</body>
+
+</html><!-- Add this within the section where you display nearby stations, perhaps as another tab or a separate card -->
